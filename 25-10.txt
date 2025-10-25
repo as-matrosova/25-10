@@ -1,0 +1,42 @@
+select id_author 
+from authorship a 
+	where a.isbn in (111, 123, 222)
+id_author = 1,2
+
+select distinct year
+from book order by year asc;
+
+
+select * from reader r 
+where fio not like '%ов'
+
+
+select r.fio  from reader r 
+where fio ilike '%ю%' or fio ilike '%ж%' or fio ilike '%кар%'
+
+ilike - insensitive like (нечувствительный к регистру поиск)
+
+
+select *--nchit_reader
+from vydacha 
+where date_in between '2025-05-01' and '2025-05-31';
+=
+select *--nchit_reader
+from vydacha 
+where extract(month from date_in) = 5 and extract(year from date_in) = 2025
+
+количество книг, которые написал автор с id = 3
+select count(*) from public.authorship
+where id_author = 3
+
+
+Вывести номера экземпляров, которые были взяты и возвращены в одном календарном месяце
+select to_char(vydacha.date_out, 'month'), to_char(vydacha.date_in, 'month'), id_exemplar 
+from vydacha 
+where to_char(vydacha.date_out, 'month') = to_char(vydacha.date_in, 'month')
+
+-1) К какие даты брал книги читатель Иванов
+select date_out
+from public.vydacha join public.reader on nchit = nchit_reader
+where fio = 'Иванов'
+
